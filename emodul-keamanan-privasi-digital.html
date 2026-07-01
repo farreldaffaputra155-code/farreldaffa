@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E-Modul Interaktif — Keamanan dan Privasi Digital</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-950:#080D1A;
+  --navy-900:#0E1730;
+  --panel:#141F3B;
+  --panel-light:#1C2C51;
+  --border:rgba(148,163,184,0.16);
+  --teal:#2DD4BF;
+  --teal-dim:rgba(45,212,191,0.15);
+  --amber:#FBBF24;
+  --amber-dim:rgba(251,191,36,0.15);
+  --coral:#FB7185;
+  --coral-dim:rgba(251,113,133,0.15);
+  --text:#E7ECF5;
+  --text-dim:#8A96B3;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+  background:var(--navy-950);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--teal-dim);}
+.mono{font-family:'Space Mono',monospace;}
+a{color:var(--teal);text-decoration:none;}
+
+/* ---- Topbar ---- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(8,13,26,0.9);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 28px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:0.06em;color:var(--teal);}
+.brand .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.35;}}
+.navlinks{display:flex;gap:22px;font-size:13px;}
+.navlinks a{color:var(--text-dim);transition:color .2s;}
+.navlinks a:hover{color:var(--text);}
+@media(max-width:720px){.navlinks{display:none;}}
+
+/* ---- Hero ---- */
+.hero{
+  padding:90px 28px 70px;
+  max-width:920px;margin:0 auto;
+  position:relative;
+}
+.hero-eyebrow{
+  font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.14em;
+  color:var(--amber);text-transform:uppercase;
+  display:flex;align-items:center;gap:10px;margin-bottom:22px;
+}
+.hero-eyebrow::before{content:'';width:22px;height:1px;background:var(--amber);}
+h1.hero-title{
+  font-family:'Space Mono',monospace;font-weight:700;
+  font-size:clamp(32px,5vw,56px);line-height:1.08;letter-spacing:-0.01em;
+  margin-bottom:20px;
+}
+h1.hero-title span{color:var(--teal);}
+.hero-desc{color:var(--text-dim);font-size:17px;max-width:640px;margin-bottom:36px;}
+.hero-meta{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:14px;margin-bottom:36px;
+}
+.meta-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:10px;
+  padding:16px 18px;
+}
+.meta-card .label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--text-dim);text-transform:uppercase;margin-bottom:6px;}
+.meta-card .value{font-size:15px;font-weight:600;}
+.objectives{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:26px 28px;}
+.objectives h3{font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.08em;color:var(--teal);text-transform:uppercase;margin-bottom:16px;}
+.objectives ul{list-style:none;display:flex;flex-direction:column;gap:12px;}
+.objectives li{display:flex;gap:12px;font-size:14.5px;color:var(--text);}
+.objectives li::before{content:'▸';color:var(--teal);flex-shrink:0;}
+
+/* ---- Section shell ---- */
+section.block{max-width:920px;margin:0 auto;padding:64px 28px;border-top:1px solid var(--border);}
+.section-tag{
+  font-family:'Space Mono',monospace;font-size:12px;color:var(--text-dim);
+  margin-bottom:10px;display:flex;align-items:center;gap:8px;
+}
+.section-tag::before{content:'$';color:var(--teal);}
+h2.section-title{font-family:'Space Mono',monospace;font-size:clamp(24px,3.2vw,32px);font-weight:700;margin-bottom:14px;}
+.section-intro{color:var(--text-dim);max-width:680px;margin-bottom:34px;font-size:15.5px;}
+
+/* ---- Materi cards ---- */
+.materi-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:14px;
+  padding:26px 28px;margin-bottom:20px;
+}
+.materi-card h3{
+  font-size:17px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:10px;
+}
+.materi-card h3 .idx{
+  font-family:'Space Mono',monospace;font-size:12px;color:var(--navy-950);
+  background:var(--teal);border-radius:6px;padding:3px 8px;
+}
+.materi-card p, .materi-card li{color:var(--text-dim);font-size:14.5px;}
+.materi-card ul{padding-left:18px;margin-top:8px;}
+.materi-card li{margin-bottom:6px;}
+.analogy{
+  margin-top:14px;padding:14px 16px;border-left:2px solid var(--amber);
+  background:var(--amber-dim);border-radius:0 8px 8px 0;font-size:14px;color:var(--text);
+}
+
+.threat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}
+.threat-card{
+  background:var(--panel-light);border:1px solid var(--border);border-radius:12px;padding:18px;
+}
+.threat-card .tname{font-family:'Space Mono',monospace;font-size:13.5px;color:var(--coral);margin-bottom:6px;font-weight:700;}
+.threat-card p{font-size:13.5px;color:var(--text-dim);}
+
+/* ---- Case study ---- */
+.case-box{
+  background:var(--panel);border:1px solid var(--border);border-radius:16px;overflow:hidden;
+}
+.case-header{
+  padding:22px 26px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;background:var(--panel-light);
+}
+.case-header .tag{font-family:'Space Mono',monospace;font-size:11px;color:var(--coral);letter-spacing:.06em;}
+.case-body{padding:26px;}
+.case-body p{color:var(--text-dim);font-size:14.5px;margin-bottom:16px;}
+.reveal-btn{
+  font-family:'Space Mono',monospace;font-size:13px;background:var(--teal);color:var(--navy-950);
+  border:none;padding:11px 20px;border-radius:8px;cursor:pointer;font-weight:700;
+  transition:transform .15s, box-shadow .15s;
+}
+.reveal-btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(45,212,191,.25);}
+.case-analysis{
+  margin-top:20px;padding-top:20px;border-top:1px dashed var(--border);
+  display:none;
+}
+.case-analysis.show{display:block;animation:fadeIn .35s ease;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.case-analysis h4{font-size:13.5px;color:var(--teal);margin-bottom:8px;font-family:'Space Mono',monospace;}
+.case-analysis ul{padding-left:18px;color:var(--text-dim);font-size:14px;margin-bottom:16px;}
+.case-analysis li{margin-bottom:5px;}
+
+/* ---- Flashcards ---- */
+.flash-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;}
+.flashcard{
+  height:150px;perspective:1000px;cursor:pointer;
+}
+.flash-inner{
+  position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;
+}
+.flashcard.flipped .flash-inner{transform:rotateY(180deg);}
+.flash-face{
+  position:absolute;width:100%;height:100%;backface-visibility:hidden;
+  border-radius:12px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:16px;font-size:14px;
+}
+.flash-front{background:var(--panel-light);color:var(--text);font-family:'Space Mono',monospace;font-weight:700;}
+.flash-back{background:var(--teal-dim);color:var(--text);transform:rotateY(180deg);font-size:13px;color:var(--text-dim);}
+.flash-hint{font-family:'Space Mono',monospace;font-size:10px;color:var(--text-dim);text-align:center;margin-top:14px;}
+
+/* ---- Quick quiz ---- */
+.quiz-box{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:26px;margin-top:24px;}
+.quiz-q{font-weight:600;margin-bottom:14px;font-size:15px;}
+.quiz-opts{display:flex;flex-direction:column;gap:10px;margin-bottom:6px;}
+.opt-btn{
+  text-align:left;background:var(--panel-light);border:1px solid var(--border);color:var(--text);
+  padding:12px 14px;border-radius:8px;font-size:14px;cursor:pointer;transition:.15s;
+}
+.opt-btn:hover{border-color:var(--teal);}
+.opt-btn.correct{background:var(--teal-dim);border-color:var(--teal);}
+.opt-btn.wrong{background:var(--coral-dim);border-color:var(--coral);}
+.feedback{font-size:13.5px;margin-top:10px;font-family:'Space Mono',monospace;min-height:18px;}
+.feedback.ok{color:var(--teal);}
+.feedback.no{color:var(--coral);}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;}
+.quiz-progress{font-family:'Space Mono',monospace;font-size:12px;color:var(--text-dim);}
+.next-btn{
+  font-family:'Space Mono',monospace;font-size:13px;background:transparent;border:1px solid var(--border);
+  color:var(--text);padding:9px 16px;border-radius:8px;cursor:pointer;
+}
+.next-btn:disabled{opacity:.35;cursor:not-allowed;}
+.next-btn:not(:disabled):hover{border-color:var(--teal);color:var(--teal);}
+
+/* ---- Evaluation / gauge ---- */
+.eval-item{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:22px 24px;margin-bottom:16px;}
+.eval-item .qnum{font-family:'Space Mono',monospace;font-size:11px;color:var(--amber);margin-bottom:8px;letter-spacing:.06em;}
+.submit-btn{
+  font-family:'Space Mono',monospace;font-weight:700;font-size:14px;background:var(--amber);color:var(--navy-950);
+  border:none;padding:14px 26px;border-radius:9px;cursor:pointer;margin-top:10px;
+}
+.submit-btn:hover{filter:brightness(1.08);}
+.result-panel{
+  display:none;margin-top:30px;background:var(--panel);border:1px solid var(--border);border-radius:16px;
+  padding:32px;text-align:center;
+}
+.result-panel.show{display:block;animation:fadeIn .4s ease;}
+.gauge-wrap{position:relative;width:180px;height:180px;margin:0 auto 18px;}
+.gauge-wrap svg{transform:rotate(-90deg);}
+.gauge-bg{fill:none;stroke:var(--panel-light);stroke-width:14;}
+.gauge-fg{fill:none;stroke:var(--teal);stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset 1s ease;}
+.gauge-label{
+  position:absolute;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+}
+.gauge-label .score{font-family:'Space Mono',monospace;font-size:34px;font-weight:700;}
+.gauge-label .small{font-size:11px;color:var(--text-dim);}
+.result-verdict{font-family:'Space Mono',monospace;font-size:16px;font-weight:700;color:var(--teal);margin-bottom:8px;}
+.result-desc{color:var(--text-dim);font-size:14px;max-width:460px;margin:0 auto;}
+
+/* ---- References ---- */
+.ref-list{display:flex;flex-direction:column;gap:14px;}
+.ref-item{
+  background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px 18px;
+  font-size:13.8px;color:var(--text-dim);display:flex;gap:12px;
+}
+.ref-item .num{font-family:'Space Mono',monospace;color:var(--teal);flex-shrink:0;}
+
+/* ---- Footer ---- */
+footer{
+  border-top:1px solid var(--border);padding:36px 28px 60px;text-align:center;
+}
+footer .fname{font-family:'Space Mono',monospace;font-size:14px;color:var(--text);}
+footer .fnim{font-size:12.5px;color:var(--text-dim);margin-top:4px;}
+footer .fcourse{font-size:11.5px;color:var(--text-dim);margin-top:14px;letter-spacing:.03em;}
+
+.badge{
+  display:inline-block;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.05em;
+  padding:4px 10px;border-radius:20px;margin-right:6px;margin-bottom:6px;
+}
+.badge.teal{background:var(--teal-dim);color:var(--teal);border:1px solid var(--teal);}
+.badge.amber{background:var(--amber-dim);color:var(--amber);border:1px solid var(--amber);}
+.badge.coral{background:var(--coral-dim);color:var(--coral);border:1px solid var(--coral);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand"><span class="dot"></span> SECURE.MODUL // LITERASI DIGITAL</div>
+  <div class="navlinks">
+    <a href="#materi">Materi</a>
+    <a href="#kasus">Studi Kasus</a>
+    <a href="#aktivitas">Aktivitas</a>
+    <a href="#evaluasi">Evaluasi</a>
+    <a href="#referensi">Referensi</a>
+  </div>
+</div>
+
+<!-- ===================== HALAMAN PEMBUKA / HERO ===================== -->
+<div class="hero">
+  <div class="hero-eyebrow">Mata Kuliah Literasi Digital · E-Modul Interaktif</div>
+  <h1 class="hero-title">Keamanan dan <span>Privasi Digital</span><br>Melindungi Jejak Digitalmu</h1>
+  <p class="hero-desc">Modul ini mengajak Anda memahami ancaman siber yang sering ditemui sehari-hari, membedakan konsep keamanan dan privasi digital, serta membangun kebiasaan digital yang aman melalui studi kasus dan latihan interaktif.</p>
+
+  <div class="hero-meta">
+    <div class="meta-card"><div class="label">Topik</div><div class="value">Keamanan &amp; Privasi Digital</div></div>
+    <div class="meta-card"><div class="label">Bentuk Produk</div><div class="value">E-Modul Interaktif</div></div>
+    <div class="meta-card"><div class="label">Estimasi Waktu Belajar</div><div class="value">45–60 menit</div></div>
+  </div>
+
+  <div class="objectives">
+    <h3>Tujuan Pembelajaran</h3>
+    <ul>
+      <li>Menjelaskan konsep keamanan digital dan privasi digital serta perbedaannya.</li>
+      <li>Mengidentifikasi jenis-jenis ancaman siber yang umum terjadi (phishing, malware, social engineering, kebocoran data).</li>
+      <li>Menerapkan strategi praktis untuk melindungi akun dan data pribadi di platform digital.</li>
+      <li>Menganalisis studi kasus insiden keamanan digital dan menentukan langkah pencegahannya.</li>
+      <li>Mengevaluasi pemahaman diri melalui kuis interaktif dan evaluasi akhir.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ===================== MATERI PEMBELAJARAN ===================== -->
+<section class="block" id="materi">
+  <div class="section-tag">materi_pembelajaran.md</div>
+  <h2 class="section-title">Materi Pembelajaran</h2>
+  <p class="section-intro">Empat bagian inti untuk membangun fondasi pemahaman Anda tentang keamanan dan privasi digital.</p>
+
+  <div class="materi-card">
+    <h3><span class="idx">A</span> Apa Itu Keamanan dan Privasi Digital?</h3>
+    <p><strong>Keamanan digital</strong> adalah upaya melindungi perangkat, akun, dan data dari akses ilegal, pencurian, atau kerusakan akibat serangan siber. <strong>Privasi digital</strong> adalah hak dan kemampuan seseorang untuk mengontrol informasi pribadi apa yang dibagikan, kepada siapa, dan bagaimana data tersebut digunakan.</p>
+    <div class="analogy">Analogi sederhana: keamanan digital seperti mengunci pintu rumah, sedangkan privasi digital adalah keputusan Anda tentang ruangan mana yang boleh dilihat tamu.</div>
+  </div>
+
+  <div class="materi-card">
+    <h3><span class="idx">B</span> Ancaman Umum di Dunia Digital</h3>
+    <div class="threat-grid">
+      <div class="threat-card"><div class="tname">Phishing</div><p>Pesan atau email palsu yang menyamar sebagai pihak resmi untuk mencuri data login.</p></div>
+      <div class="threat-card"><div class="tname">Malware</div><p>Perangkat lunak berbahaya (virus, spyware, ransomware) yang menyusup ke perangkat.</p></div>
+      <div class="threat-card"><div class="tname">Social Engineering</div><p>Manipulasi psikologis agar korban membocorkan informasi sendiri.</p></div>
+      <div class="threat-card"><div class="tname">Data Breach</div><p>Kebocoran data berskala besar dari server suatu layanan atau perusahaan.</p></div>
+      <div class="threat-card"><div class="tname">Wi-Fi Publik Tidak Aman</div><p>Penyadapan data (man-in-the-middle) saat terhubung ke jaringan terbuka.</p></div>
+    </div>
+  </div>
+
+  <div class="materi-card">
+    <h3><span class="idx">C</span> Pilar Menjaga Keamanan Digital</h3>
+    <ul>
+      <li>Gunakan kata sandi yang kuat dan unik untuk setiap akun.</li>
+      <li>Aktifkan Autentikasi Dua Faktor (2FA) pada akun penting.</li>
+      <li>Perbarui sistem operasi dan aplikasi secara rutin.</li>
+      <li>Lakukan backup data penting secara berkala.</li>
+      <li>Waspadai tautan dan lampiran dari sumber tidak dikenal.</li>
+    </ul>
+  </div>
+
+  <div class="materi-card">
+    <h3><span class="idx">D</span> Menjaga Privasi Digital</h3>
+    <ul>
+      <li>Kenali <em>jejak digital</em> — seluruh data yang tertinggal dari aktivitas online Anda.</li>
+      <li>Atur pengaturan privasi media sosial (siapa yang dapat melihat konten Anda).</li>
+      <li>Tinjau izin aplikasi (lokasi, kontak, mikrofon) sebelum menyetujuinya.</li>
+      <li>Pahami hak atas data pribadi sesuai UU No. 27 Tahun 2022 tentang Pelindungan Data Pribadi (PDP).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================== STUDI KASUS (contoh kasus) ===================== -->
+<section class="block" id="kasus">
+  <div class="section-tag">studi_kasus.log</div>
+  <h2 class="section-title">Contoh Kasus</h2>
+  <p class="section-intro">Pelajari kasus berikut, lalu klik tombol untuk membuka analisisnya.</p>
+
+  <div class="case-box">
+    <div class="case-header">
+      <span class="tag">▲ INSIDEN TERSIMULASI</span>
+      <span class="badge coral">Malware</span>
+    </div>
+    <div class="case-body">
+      <p><strong>"Undangan Pernikahan Digital Palsu"</strong> — Rina menerima sebuah file berformat APK bertajuk "Undangan Pernikahan" melalui WhatsApp dari nomor yang tidak dikenal. Karena penasaran dan tidak ingin melewatkan undangan, ia mengunduh dan menginstal file tersebut di ponselnya. Beberapa saat kemudian, saldo mobile banking Rina terkuras tanpa sepengetahuannya.</p>
+      <button class="reveal-btn" onclick="document.getElementById('caseAnalysis').classList.toggle('show')">🔍 Buka Analisis Kasus</button>
+      <div class="case-analysis" id="caseAnalysis">
+        <h4>Jenis Ancaman</h4>
+        <ul><li>Malware berkedok file APK, dikombinasikan dengan social engineering yang memanfaatkan rasa penasaran dan sungkan menolak undangan.</li></ul>
+        <h4>Tanda Bahaya yang Terlewat</h4>
+        <ul>
+          <li>File aplikasi (APK) dikirim oleh nomor tidak dikenal, bukan tautan resmi undangan digital.</li>
+          <li>Aplikasi meminta izin akses SMS dan notifikasi yang tidak wajar untuk sebuah "undangan".</li>
+        </ul>
+        <h4>Langkah Pencegahan</h4>
+        <ul>
+          <li>Jangan menginstal file APK dari sumber yang tidak resmi atau tidak dikenal.</li>
+          <li>Nonaktifkan izin "instal dari sumber tidak dikenal" pada ponsel.</li>
+          <li>Verifikasi pengirim secara langsung sebelum membuka lampiran.</li>
+          <li>Aktifkan notifikasi dan 2FA pada layanan perbankan digital.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== AKTIVITAS INTERAKTIF ===================== -->
+<section class="block" id="aktivitas">
+  <div class="section-tag">aktivitas_interaktif.run</div>
+  <h2 class="section-title">Aktivitas Interaktif</h2>
+  <p class="section-intro">Dua aktivitas untuk memperkuat pemahaman Anda: kartu istilah dan kuis latihan cepat.</p>
+
+  <h3 style="font-family:'Space Mono',monospace;font-size:14px;color:var(--teal);margin-bottom:14px;">① FLASHCARD — Kenali Istilahnya</h3>
+  <div class="flash-grid" id="flashGrid"></div>
+  <div class="flash-hint">klik kartu untuk membalik</div>
+
+  <h3 style="font-family:'Space Mono',monospace;font-size:14px;color:var(--teal);margin:40px 0 14px;">② KUIS LATIHAN CEPAT</h3>
+  <div class="quiz-box">
+    <div class="quiz-progress" id="quizProgress">Soal 1 / 3</div>
+    <div class="quiz-q" id="quizQ" style="margin-top:10px;"></div>
+    <div class="quiz-opts" id="quizOpts"></div>
+    <div class="feedback" id="quizFeedback"></div>
+    <div class="quiz-nav">
+      <span></span>
+      <button class="next-btn" id="quizNext" disabled onclick="nextQuiz()">Lanjut →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EVALUASI ===================== -->
+<section class="block" id="evaluasi">
+  <div class="section-tag">evaluasi_akhir.exe</div>
+  <h2 class="section-title">Evaluasi Akhir</h2>
+  <p class="section-intro">Jawab kelima soal berikut, lalu klik "Lihat Skor" untuk mengetahui tingkat kewaspadaan digital Anda.</p>
+
+  <form id="evalForm"></form>
+  <button class="submit-btn" onclick="submitEval()">Lihat Skor →</button>
+
+  <div class="result-panel" id="resultPanel">
+    <div class="gauge-wrap">
+      <svg width="180" height="180" viewBox="0 0 180 180">
+        <circle class="gauge-bg" cx="90" cy="90" r="78"></circle>
+        <circle class="gauge-fg" id="gaugeFg" cx="90" cy="90" r="78" stroke-dasharray="490" stroke-dashoffset="490"></circle>
+      </svg>
+      <div class="gauge-label"><div class="score" id="scoreText">0/5</div><div class="small">SKOR ANDA</div></div>
+    </div>
+    <div class="result-verdict" id="resultVerdict"></div>
+    <div class="result-desc" id="resultDesc"></div>
+  </div>
+</section>
+
+<!-- ===================== REFERENSI ===================== -->
+<section class="block" id="referensi">
+  <div class="section-tag">referensi.bib</div>
+  <h2 class="section-title">Referensi</h2>
+  <div class="ref-list">
+    <div class="ref-item"><span class="num">[1]</span> Kementerian Komunikasi dan Digital Republik Indonesia. Modul Literasi Digital: Kecakapan Digital, Etika Digital, Budaya Digital, dan Keamanan Digital.</div>
+    <div class="ref-item"><span class="num">[2]</span> Republik Indonesia. Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi (UU PDP).</div>
+    <div class="ref-item"><span class="num">[3]</span> Mitnick, K. & Vamosi, R. <em>The Art of Invisibility: The World's Most Famous Hacker Teaches You How to Be Safe in the Age of Big Brother and Big Data</em>.</div>
+    <div class="ref-item"><span class="num">[4]</span> National Institute of Standards and Technology (NIST). Cybersecurity Framework.</div>
+    <div class="ref-item"><span class="num">[5]</span> International Organization for Standardization. ISO/IEC 27001 — Information Security Management Systems.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="fname">Farrel Daffa Putra Setiawan</div>
+  <div class="fnim">NIM A710240013</div>
+  <div class="fcourse">UAS Pengembangan Bahan Ajar Informatika — Universitas Muhammadiyah Surakarta</div>
+</footer>
+
+<script>
+/* ---------- Flashcards ---------- */
+const terms = [
+  {t:"Phishing", d:"Upaya penipuan online yang menyamar sebagai pihak tepercaya untuk mencuri data pribadi."},
+  {t:"Malware", d:"Perangkat lunak yang dirancang untuk merusak atau menyusup sistem tanpa izin."},
+  {t:"2FA", d:"Lapisan keamanan tambahan selain kata sandi, misalnya kode OTP."},
+  {t:"Enkripsi", d:"Proses mengubah data menjadi kode acak agar tidak terbaca pihak tak berwenang."},
+  {t:"Social Engineering", d:"Manipulasi psikologis agar target membocorkan informasi sendiri."},
+  {t:"Jejak Digital", d:"Rekam jejak data dari seluruh aktivitas online seseorang."},
+  {t:"Ransomware", d:"Malware yang mengunci atau mengenkripsi data lalu meminta tebusan."},
+  {t:"VPN", d:"Jaringan privat virtual yang menyamarkan dan mengenkripsi koneksi internet."}
+];
+const flashGrid = document.getElementById('flashGrid');
+terms.forEach(term=>{
+  const card = document.createElement('div');
+  card.className = 'flashcard';
+  card.innerHTML = `<div class="flash-inner">
+      <div class="flash-face flash-front">${term.t}</div>
+      <div class="flash-face flash-back">${term.d}</div>
+    </div>`;
+  card.onclick = ()=>card.classList.toggle('flipped');
+  flashGrid.appendChild(card);
+});
+
+/* ---------- Kuis Latihan Cepat ---------- */
+const quiz = [
+  {q:"Ciri email phishing yang paling umum adalah...",
+   opts:["Dikirim dari alamat resmi perusahaan","Meminta klik tautan mendesak untuk verifikasi akun","Berisi promo tanpa syarat","Tidak memiliki lampiran"], a:1},
+  {q:"Fungsi utama 2FA (autentikasi dua faktor) adalah...",
+   opts:["Mempercepat proses login","Menambah lapisan verifikasi selain kata sandi","Mengganti kata sandi secara otomatis","Menyimpan kata sandi di cloud"], a:1},
+  {q:"Contoh menjaga privasi digital di media sosial adalah...",
+   opts:["Membagikan lokasi real-time ke publik","Menerima semua permintaan pertemanan tak dikenal","Mengatur audiens postingan hanya untuk teman","Menonaktifkan kata sandi akun"], a:2}
+];
+let qi = 0;
+function renderQuiz(){
+  const item = quiz[qi];
+  document.getElementById('quizProgress').textContent = `Soal ${qi+1} / ${quiz.length}`;
+  document.getElementById('quizQ').textContent = item.q;
+  document.getElementById('quizFeedback').textContent = '';
+  document.getElementById('quizFeedback').className='feedback';
+  document.getElementById('quizNext').disabled = true;
+  const optsDiv = document.getElementById('quizOpts');
+  optsDiv.innerHTML = '';
+  item.opts.forEach((opt,idx)=>{
+    const btn = document.createElement('button');
+    btn.className = 'opt-btn';
+    btn.textContent = opt;
+    btn.onclick = ()=>answerQuiz(idx,btn);
+    optsDiv.appendChild(btn);
+  });
+}
+function answerQuiz(idx,btn){
+  const item = quiz[qi];
+  const buttons = document.querySelectorAll('#quizOpts .opt-btn');
+  buttons.forEach(b=>b.onclick=null);
+  const fb = document.getElementById('quizFeedback');
+  if(idx===item.a){
+    btn.classList.add('correct');
+    fb.textContent = '✓ Benar! ' + explainQuiz(qi);
+    fb.className='feedback ok';
+  }else{
+    btn.classList.add('wrong');
+    buttons[item.a].classList.add('correct');
+    fb.textContent = '✗ Kurang tepat. ' + explainQuiz(qi);
+    fb.className='feedback no';
+  }
+  document.getElementById('quizNext').disabled = false;
+}
+function explainQuiz(i){
+  const notes = [
+    "Phishing sering menciptakan urgensi palsu agar korban panik dan tidak sempat berpikir kritis.",
+    "2FA memastikan akun tetap aman meski kata sandi bocor, karena butuh verifikasi tambahan.",
+    "Membatasi audiens postingan mengurangi risiko penyalahgunaan data pribadi oleh orang tak dikenal."
+  ];
+  return notes[i];
+}
+function nextQuiz(){
+  qi = (qi+1) % quiz.length;
+  renderQuiz();
+}
+renderQuiz();
+
+/* ---------- Evaluasi Akhir ---------- */
+const evalQuestions = [
+  {q:"Apa perbedaan utama antara keamanan digital dan privasi digital?",
+   opts:["Keamanan digital mengontrol siapa melihat data, privasi melindungi dari serangan",
+         "Keamanan digital melindungi dari serangan/akses ilegal, privasi mengontrol pembagian informasi pribadi",
+         "Keduanya memiliki arti yang sama","Privasi digital hanya berlaku untuk perusahaan"], a:1},
+  {q:"Malware yang mengunci data dan meminta tebusan disebut...",
+   opts:["Spyware","Adware","Ransomware","Firmware"], a:2},
+  {q:"Langkah paling efektif melindungi akun dari pembajakan selain kata sandi kuat adalah...",
+   opts:["Menggunakan kata sandi yang sama di semua akun","Mengaktifkan autentikasi dua faktor","Mematikan update aplikasi","Membagikan OTP ke teman terpercaya"], a:1},
+  {q:"Dalam studi kasus 'Undangan Pernikahan Digital Palsu', kesalahan utama korban adalah...",
+   opts:["Tidak memiliki smartphone","Menginstal file APK dari sumber tak dikenal","Tidak memiliki aplikasi WhatsApp","Menolak undangan"], a:1},
+  {q:"Berdasarkan UU No. 27 Tahun 2022 tentang PDP, setiap individu memiliki hak untuk...",
+   opts:["Membagikan data orang lain tanpa izin","Mengetahui dan mengontrol penggunaan data pribadinya","Menyimpan data milik perusahaan lain","Menghapus data pihak lain secara sepihak"], a:1}
+];
+const evalForm = document.getElementById('evalForm');
+evalQuestions.forEach((item,i)=>{
+  const div = document.createElement('div');
+  div.className = 'eval-item';
+  div.innerHTML = `<div class="qnum">SOAL ${i+1} DARI ${evalQuestions.length}</div>
+    <div class="quiz-q">${item.q}</div>
+    <div class="quiz-opts">
+      ${item.opts.map((o,idx)=>`<label style="display:flex;gap:10px;align-items:center;cursor:pointer;background:var(--panel-light);border:1px solid var(--border);padding:10px 14px;border-radius:8px;font-size:14px;">
+        <input type="radio" name="q${i}" value="${idx}" style="accent-color:var(--teal);"> ${o}
+      </label>`).join('')}
+    </div>`;
+  evalForm.appendChild(div);
+});
+
+function submitEval(){
+  let score = 0;
+  let answeredAll = true;
+  evalQuestions.forEach((item,i)=>{
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    if(!sel){ answeredAll = false; return; }
+    if(parseInt(sel.value)===item.a) score++;
+  });
+  if(!answeredAll){
+    alert('Mohon jawab seluruh soal sebelum melihat skor.');
+    return;
+  }
+  const panel = document.getElementById('resultPanel');
+  panel.classList.add('show');
+  document.getElementById('scoreText').textContent = `${score}/5`;
+  const circumference = 2 * Math.PI * 78;
+  const offset = circumference - (score/5)*circumference;
+  const fg = document.getElementById('gaugeFg');
+  fg.setAttribute('stroke-dasharray', circumference);
+  setTimeout(()=>{ fg.setAttribute('stroke-dashoffset', offset); },50);
+
+  let verdict, desc, color;
+  if(score<=2){ verdict='⚠ PERLU WASPADA'; color='var(--coral)'; desc='Pemahaman dasar tentang keamanan dan privasi digital masih perlu diperkuat. Pelajari kembali materi pada bagian B dan C sebelum melanjutkan.'; }
+  else if(score<=4){ verdict='◐ CUKUP BAIK'; color='var(--amber)'; desc='Anda sudah memahami dasar keamanan digital, namun tetap tingkatkan kewaspadaan terhadap ancaman seperti phishing dan malware.'; }
+  else { verdict='✓ DIGITAL GUARDIAN'; color='var(--teal)'; desc='Pemahaman Anda tentang keamanan dan privasi digital sangat baik. Teruskan kebiasaan digital yang aman ini!'; }
+  document.getElementById('resultVerdict').textContent = verdict;
+  document.getElementById('resultVerdict').style.color = color;
+  fg.style.stroke = color;
+  document.getElementById('resultDesc').textContent = desc;
+  panel.scrollIntoView({behavior:'smooth', block:'center'});
+}
+</script>
+</body>
+</html>
